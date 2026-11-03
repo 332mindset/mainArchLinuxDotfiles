@@ -103,6 +103,7 @@ window#waybar.empty #window { background: transparent; color: alpha(@main, 0.4);
 #tray > *:hover { opacity: 1; -gtk-icon-effect: none; }
 #tray > .needs-attention { opacity: 1; -gtk-icon-effect: highlight; }
 
+#custom-github,
 #custom-media,
 #pulseaudio,
 #language,
@@ -116,6 +117,7 @@ window#waybar.empty #window { background: transparent; color: alpha(@main, 0.4);
   color: @main;
   transition: background 0.25s ease, color 0.25s ease;
 }
+#custom-github:hover,
 #custom-media:hover,
 #pulseaudio:hover,
 #language:hover,
@@ -133,6 +135,10 @@ window#waybar.empty #window { background: transparent; color: alpha(@main, 0.4);
 #idle_inhibitor.activated { color: @main; }
 
 #custom-updates.many { color: @red; }
+
+/* Dim until something is pushed today; a week-long streak glows. */
+#custom-github.idle { color: alpha(@main, 0.5); }
+#custom-github.hot { color: @mauve; }
 
 #custom-notifications.notification,
 #custom-notifications.dnd-notification { color: @mauve; }

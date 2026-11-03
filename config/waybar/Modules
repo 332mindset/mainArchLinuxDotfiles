@@ -115,11 +115,21 @@
   "group/demo": {
     "orientation": "inherit",
     "modules": [
+      "custom/github",
       "custom/media",
       "tray",
       "hyprland/language",
       "pulseaudio"
     ]
+  },
+  "custom/github": {
+    "exec": "~/.config/waybar/scripts/github.sh",
+    "return-type": "json",
+    "interval": 600,
+    "signal": 9,
+    "format": "{}",
+    "on-click": "~/.config/waybar/scripts/github.sh open",
+    "on-click-right": "pkill -RTMIN+9 waybar"
   },
   "custom/media": {
     "format": "󰎆",

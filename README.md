@@ -36,6 +36,7 @@
 **kitty + zsh** — fastfetch with a random pokémon<br>
 **swaync · cava** — notifications, visualizer<br>
 **quickshell** — media popup with a live visualizer<br>
+**github** — today's contributions and streak in Waybar<br>
 **dolphin · gtk** — catppuccin mocha, papirus, bibata<br>
 **scripts** — screenshots + satty, color picker
 
@@ -66,12 +67,13 @@ sudo pacman -Syu --needed \
   fastfetch dolphin fontconfig ttf-jetbrains-mono-nerd ttf-iosevka-nerd adwaita-fonts \
   breeze-icons papirus-icon-theme glib2 util-linux procps-ng coreutils \
   xdg-desktop-portal-hyprland ffmpeg imagemagick curl \
-  pacman-contrib hyprpicker satty
+  pacman-contrib hyprpicker satty github-cli
 
 yay -S --needed catppuccin-gtk-theme-mocha bibata-cursor-theme-bin papirus-folders-catppuccin-git krabby-bin
 ```
 
 Optional: `brightnessctl` for brightness keys, `code` for the Rofi **Configs** tab.
+Run `gh auth login` once to show your own GitHub contributions and streak in Waybar; the module stays hidden until then.
 On a bare TTY install, set up your user, network, `sudo` and GPU drivers first — the installer doesn't install packages or drivers.
 
 </details>
