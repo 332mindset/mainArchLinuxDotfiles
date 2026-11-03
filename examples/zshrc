@@ -15,14 +15,8 @@ source ~/.config/zsh/catppuccin.zsh-theme
 # Fastfetch card once per terminal window (skipped over SSH and outside a graphical session)
 if [[ -o interactive && $TTY != $FASTFETCH_SHOWN_TTY && -z $SSH_CONNECTION && -n $WAYLAND_DISPLAY$DISPLAY ]] && (( $+commands[fastfetch] )); then
     export FASTFETCH_SHOWN_TTY=$TTY
-    # Random image from the logos folder
-    logos=(~/.config/fastfetch/logos/*.png(N))
+    # The logo is a random Pokémon from krabby (see ~/.config/fastfetch/config.jsonc)
     print
-    if (( $#logos )); then
-        fastfetch --logo "${logos[RANDOM % $#logos + 1]}"
-    else
-        fastfetch
-    fi
+    fastfetch
     print
-    unset logos
 fi

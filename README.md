@@ -4,7 +4,7 @@
 
 <br><br>
 
-[![showcase](https://img.shields.io/badge/watch_showcase-18181b?style=for-the-badge&logo=youtube&logoColor=e0444c)](https://www.youtube.com/watch?v=beIpVuMDd-8)
+[![showcase](https://img.shields.io/badge/watch_showcase-18181b?style=for-the-badge&logo=youtube&logoColor=e0444c)](https://www.youtube.com/watch?v=HKeyIeNjq2M)
 [![hyprland](https://img.shields.io/badge/hyprland-0.56.2-18181b?style=for-the-badge&logo=hyprland&logoColor=b4c3ff&labelColor=18181b)](https://hypr.land)
 [![arch](https://img.shields.io/badge/arch_linux-18181b?style=for-the-badge&logo=archlinux&logoColor=e6e6ea)](https://archlinux.org)
 [![stars](https://img.shields.io/github/stars/332mindset/mainArchLinuxDotfiles?style=for-the-badge&logo=starship&logoColor=b4c3ff&label=stars&labelColor=18181b&color=18181b)](https://github.com/332mindset/mainArchLinuxDotfiles/stargazers)
@@ -67,10 +67,12 @@ sudo pacman -Syu --needed \
   fastfetch dolphin fontconfig ttf-jetbrains-mono-nerd ttf-iosevka-nerd adwaita-fonts \
   breeze-icons papirus-icon-theme glib2 util-linux procps-ng coreutils \
   xdg-desktop-portal-hyprland ffmpeg imagemagick curl \
-  pacman-contrib hyprpicker satty github-cli
+  pacman-contrib hyprpicker satty github-cli xdg-utils
 
 yay -S --needed catppuccin-gtk-theme-mocha bibata-cursor-theme-bin papirus-folders-catppuccin-git krabby-bin
 ```
+
+No `yay` yet? `sudo pacman -S --needed base-devel git && git clone https://aur.archlinux.org/yay-bin.git && cd yay-bin && makepkg -si`
 
 Optional: `brightnessctl` for brightness keys, `code` for the Rofi **Configs** tab.
 Run `gh auth login` once to show your own GitHub contributions and streak in Waybar; the module stays hidden until then.
