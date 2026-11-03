@@ -32,7 +32,14 @@ file="$directory/Screenshot_$(date +'%Y-%m-%d_%H-%M-%S_%N').png"
 if [[ -n "$geometry" ]]; then
     grim -g "$geometry" "$file"
 else
-    grim -o DVI-D-1 "$file"
+    # Full screen means the focused monitor; fall back to all monitors.
+    output=$(hyprctl -j monitors 2>/dev/null | python3 -c \
+        'import json, sys; print(next(m["name"] for m in json.load(sys.stdin) if m["focused"]))' 2>/dev/null) || output=""
+    if [[ -n "$output" ]]; then
+        grim -o "$output" "$file"
+    else
+        grim "$file"
+    fi
 fi
 # wl-copy forks to serve the clipboard; its child must not inherit our lock.
 wl-copy --type image/png < "$file" 9>&-

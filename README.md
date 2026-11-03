@@ -166,6 +166,8 @@ Keyboard is **US + RU** (**Super + Space**); set `kb_layout = "us"` in `hyprland
 
 <sub>credits — waybar by <a href="https://github.com/JaKooLit">JaKooLit</a> · look from <a href="https://github.com/NischalDawadi/Hyprlust">Hyprlust</a> · rofi from <a href="https://github.com/adi1090x/rofi">adi1090x</a> · colors <a href="https://github.com/InioX/matugen">matugen</a> + <a href="https://github.com/catppuccin/catppuccin">catppuccin</a> · sprites <a href="https://github.com/yannjor/krabby">krabby</a></sub>
 
+<sub>license — <a href="LICENSE">GPL-3.0</a>, like the Waybar and Rofi configs it builds on</sub>
+
 <br><br>
 
 <sub>⭐ if you like the rice, a star helps a lot</sub>
