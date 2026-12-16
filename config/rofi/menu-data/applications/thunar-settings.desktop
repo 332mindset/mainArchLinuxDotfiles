@@ -1,0 +1,5 @@
+[Desktop Entry]
+Type=Application
+Name=thunar-settings
+Exec=/usr/bin/true
+Hidden=true

@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
+"$HOME/.config/hypr/scripts/clipboard-start.sh" </dev/null >/dev/null 2>&1 &
 for tool in cliphist wl-copy; do
     if ! command -v "$tool" >/dev/null; then
         notify-send "Clipboard" "Install cliphist and wl-clipboard" || true

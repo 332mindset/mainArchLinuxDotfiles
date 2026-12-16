@@ -10,25 +10,18 @@ import shutil
 import tempfile
 
 REPO = Path(__file__).resolve().parent
-# Folders that also hold other programs' data (e.g. gtk-3.0/bookmarks):
-# install their files one by one instead of replacing the whole folder.
-SHARED = {"gtk-3.0", "gtk-4.0", "fontconfig"}
 
 
 def entries():
-    for path in sorted((REPO / "config").iterdir()):
-        if path.name in SHARED:
-            for file in sorted(p for p in path.rglob("*") if p.is_file()):
-                yield file, Path(".config") / file.relative_to(REPO / "config")
-        else:
-            yield path, Path(".config") / path.name
-    for path in sorted((REPO / "bin").iterdir()):
-        yield path, Path(".local/bin") / path.name
-    for name in [".inputrc", ".gtkrc-2.0", ".icons/default"]:
-        yield REPO / "home" / name, Path(name)
-    for path in sorted((REPO / "wallpapers").iterdir()):
-        if path.is_file() and path.suffix.lower() in {".png", ".jpg", ".jpeg", ".webp"}:
-            yield path, Path("Pictures/Wallpapers") / path.name
+    for source_dir, destination in [
+        ("config", Path(".config")),
+        ("home", Path(".")),
+        ("wallpapers", Path("Pictures/Wallpapers")),
+    ]:
+        root = REPO / source_dir
+        for source in sorted(root.rglob("*")):
+            if source.is_file():
+                yield source, destination / source.relative_to(root)
 
 
 def check_destination(home, relative):
@@ -42,24 +35,13 @@ def check_destination(home, relative):
 
 
 def prepare(source, target, home):
-    if source.is_dir():
-        shutil.copytree(source, target)
-    else:
-        target.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copy2(source, target)
-    paths = list(target.rglob("*")) if target.is_dir() else [target]
-    for path in paths:
-        if not path.is_file():
-            continue
-        try:
-            content = path.read_text()
-        except UnicodeDecodeError:
-            continue
-        if "@HOME@" in content:
-            path.write_text(content.replace("@HOME@", str(home)))
-        # Executable bits can be lost during uploads through a browser.
-        if content.startswith("#!"):
-            path.chmod(0o755)
+    shutil.copy2(source, target)
+    # Only text templates carry home-directory substitutions.
+    data = target.read_bytes()
+    if b"@HOME@" in data:
+        target.write_bytes(data.replace(b"@HOME@", os.fsencode(home)))
+    if data.startswith(b"#!"):
+        target.chmod(0o755)
 
 
 def main():
@@ -76,6 +58,8 @@ def main():
     for _, relative in items:
         check_destination(home, relative)
         destination = home / relative
+        if destination.is_dir():
+            parser.error(f"Expected a file at {destination}, found a directory")
         if destination == REPO or destination in REPO.parents:
             parser.error(f"Move this repository outside {destination} before installing")
         print(f"{'Replace (with backup)' if destination.exists() else 'Create':24} ~/{relative}")
@@ -119,8 +103,7 @@ def main():
                 shutil.move(str(backup / relative), str(destination))
         raise
     print(f"\nInstalled. Previous files: {backup}")
-    print("Your .zshrc and login configuration were not changed. See README.md for shell setup.")
-    print("Check your monitor settings, then log out and start Hyprland again when ready.")
+    print("Start a new Hyprland session to load the desktop configuration.")
 
 
 if __name__ == "__main__":

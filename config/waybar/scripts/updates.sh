@@ -9,10 +9,8 @@ for helper in yay paru; do
 done
 
 if [[ "${1:-}" == upgrade ]]; then
-    terminal="$HOME/.local/bin/open-terminal"
-    [[ -x "$terminal" ]] || terminal="kitty"
     upgrade="${aur_helper:+$aur_helper -Syu}"
-    "$terminal" sh -c "${upgrade:-sudo pacman -Syu}; rm -f '${XDG_RUNTIME_DIR:-/tmp}/waybar-updates.repo'; pkill -RTMIN+8 waybar; printf '\nDone. Press Enter to close.'; read -r _"
+    kitty -e sh -c "${upgrade:-sudo pacman -Syu}; rm -f '${XDG_RUNTIME_DIR:-/tmp}/waybar-updates.repo'; pkill -RTMIN+8 waybar; printf '\nDone. Press Enter to close.'; read -r _"
     exit 0
 fi
 

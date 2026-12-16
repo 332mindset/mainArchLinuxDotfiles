@@ -1,27 +1,32 @@
 {
   "layer": "top",
   "position": "top",
-  "height": 38,
-  "margin-left": 150,
-  "margin-right": 150,
-  "margin-top": 5,
+  "height": 35,
+  "margin-left": 100,
+  "margin-right": 100,
+  "margin-top": 2,
   "fixed-center": true,
   "reload_style_on_change": true,
   "include": [
     "@HOME@/.config/waybar/Modules"
   ],
   "modules-left": [
-    "custom/menu",
-    "hyprland/window",
-    "group/info"
+    "hyprland/workspaces",
+    "group/apps",
+    "hyprland/window"
   ],
   "modules-center": [
-    "hyprland/workspaces#letters"
+    "custom/notifications",
+    "clock",
+    "custom/clipboard"
   ],
   "modules-right": [
-    "group/demo",
-    "group/hub",
-    "clock",
-    "custom/power"
-  ]
+    "group/track",
+    "cpu",
+    "battery",
+    "memory",
+    "pulseaudio",
+    "group/controls"
+  ],
+  "spacing": 6
 }

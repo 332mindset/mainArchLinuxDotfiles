@@ -17,7 +17,7 @@
   --font-size-summary: 17px;
   --notification-icon-size: 42px;
 }
-* { font-family: "Iosevka Nerd Font", sans-serif; }
+* { font-family: "Iosevka Nerd Font Mono", sans-serif; }
 .control-center { border: 2px solid rgba(255, 255, 255, 0.6); padding: 10px; }
 .notification { border-left: 3px solid #ffffff; }
 .notification.low { border-left-color: #474747; }

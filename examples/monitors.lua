@@ -20,5 +20,5 @@ for i = 1, 4 do
 end
 
 -- Matching Waybar setting: in config/waybar/Modules, replace
--- "persistent-workspaces" of "hyprland/workspaces#letters" with:
+-- "persistent-workspaces" of "hyprland/workspaces" with:
 --   "persistent-workspaces": { "DVI-D-1": [1, 2, 3, 4, 5], "HDMI-A-1": [6, 7, 8, 9] }

@@ -1,0 +1,12 @@
+@import "pill-grid.rasi"
+configuration { display-drun: "Приложения"; }
+* { foreground: #d1dce7; selected: #80b9df; dim: #99adbf; tile: #29343ae8; }
+window { width: 580px; background-color: #191f25ee; border-color: #57748b; border-radius: 17px; }
+mainbox { padding: 18px; spacing: 12px; }
+inputbar { background-color: #29343a; border-radius: 10px; }
+prompt { background-color: #80b9df; text-color: #192336; border-radius: 10px; }
+entry { placeholder: "Поиск приложения…"; }
+listview { columns: 1; spacing: 4px; }
+element { padding: 7px; border-radius: 9px; }
+element-icon { size: 23px; }
+element selected.normal, element selected.active, element selected.urgent { border: 0px; background-color: #34495c; text-color: #b4dcfa; }

@@ -1,9 +1,9 @@
 configuration {
-    modi: "drun,configs:@HOME@/.config/rofi/scripts/config-modules.py";
+    modi: "drun,run,configs:@HOME@/.config/rofi/scripts/config-modules.py";
     show-icons: true;
     icon-theme: "Papirus-Dark";
     application-fallback-icon: "application-x-executable";
-    terminal: "@HOME@/.local/bin/open-terminal";
+    terminal: "kitty";
     drun-display-format: "{name}";
 }
 // @theme "themes/sidebar-gray.rasi"

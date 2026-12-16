@@ -23,7 +23,7 @@ configuration {
 
 /*****----- Global Properties -----*****/
 * {
-    font:                        "Iosevka Nerd Font 12";
+    font:                        "Iosevka Nerd Font Mono 12";
 }
 
 * {
@@ -121,7 +121,7 @@ textbox-prompt-colon {
     padding:                     9px 0px;
     expand:                      false;
     str:                         "󰍉";
-    font:                        "Iosevka Nerd Font Propo 14";
+    font:                        "Iosevka Nerd Font Mono 14";
     vertical-align:              0.5;
     background-color:            transparent;
     text-color:                  var(dim);
@@ -275,7 +275,7 @@ button {
     border-color:                @border-colour;
     background-color:            transparent;
     text-color:                  var(dim);
-    font:                        "Iosevka Nerd Font Propo 15";
+    font:                        "Iosevka Nerd Font Mono 15";
     horizontal-align:            0.5;
     vertical-align:              0.5;
     expand:                      true;

@@ -1,0 +1,136 @@
+[shell]
+setup_wizard_enabled = false
+clipboard_enabled = false
+[notification]
+enable_daemon = false
+[wallpaper]
+enabled = false
+[lockscreen]
+enabled = false
+[dock]
+enabled = false
+[osd]
+enabled = false
+[theme]
+source = "custom"
+custom_palette = "Graphite"
+mode = "dark"
+sync_color_scheme = false
+[theme.templates]
+enable_builtin_templates = false
+enable_community_templates = false
+
+[bar.default]
+position = "top"
+thickness = 37
+scale = 1.08
+margin_edge = 2
+margin_ends = 100
+padding = 14
+radius = 12
+widget_spacing = 6
+background_opacity = 0.60
+capsule = true
+capsule_thickness = 0.75
+capsule_fill = "#2b333a"
+capsule_border_width = 0
+color = "#77add5"
+icon_color = "#77add5"
+font_family = "Open Sans"
+font_weight = 600
+start = ["workspaces", "group:apps", "active_window"]
+center = ["alerts", "clock", "clips"]
+end = ["media", "cpu", "battery", "ram", "output_volume", "group:controls"]
+
+[[bar.default.capsule_group]]
+id = "apps"
+members = ["taskbar", "tray"]
+widget_spacing = 6
+
+[[bar.default.capsule_group]]
+id = "controls"
+members = ["input_volume", "power"]
+widget_spacing = 6
+
+[widget.workspaces]
+type = "workspaces"
+style = "regular"
+label_source = "id"
+hide_when_empty = false
+focused_color = "#69aee5"
+occupied_color = "#6068d7"
+empty_color = "#474f8a"
+active_pill_size = 2.2
+inactive_pill_size = 1.0
+[widget.taskbar]
+type = "taskbar"
+show_active_indicator = false
+item_spacing = 6
+[widget.tray]
+type = "tray"
+hidden = ["TelegramDesktop", "org.telegram.desktop", "telegram-desktop"]
+[widget.active_window]
+type = "active_window"
+min_length = 80
+max_length = 86
+icon_size = 14
+[widget.active_window.actions]
+right = "exec @HOME@/.config/rofi/scripts/apps"
+[widget.alerts]
+type = "custom_button"
+glyph = "bell"
+tooltip = "Уведомления"
+[widget.alerts.actions]
+left = "exec swaync-client -t -sw"
+right = "exec swaync-client -d -sw"
+[widget.clock]
+type = "clock"
+format = "{:%a %d %b %H:%M}"
+anchor = true
+[widget.clips]
+type = "custom_button"
+glyph = "clipboard"
+tooltip = "История буфера обмена"
+[widget.clips.actions]
+left = "exec @HOME@/.config/hypr/scripts/clipboard.sh"
+[widget.media]
+type = "media"
+min_length = 96
+max_length = 108
+circular_album_art = true
+art_size = 16
+hide_when_no_media = true
+[widget.media.actions]
+left = "exec qs ipc call media toggle"
+right = "exec playerctl play-pause"
+[widget.cpu]
+type = "sysmon"
+stat = "cpu_usage"
+visualization = "gauge"
+[widget.ram]
+type = "sysmon"
+stat = "ram_used"
+visualization = "gauge"
+[widget.input_volume]
+type = "volume"
+device = "input"
+show_label = false
+mute_color = "#77add5"
+[widget.input_volume.actions]
+left = "exec wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"
+right = "exec pavucontrol -t 4"
+[widget.output_volume]
+type = "volume"
+device = "output"
+mute_color = "#77add5"
+[widget.output_volume.actions]
+left = "exec wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"
+right = "exec pavucontrol -t 3"
+[widget.power]
+type = "custom_button"
+glyph = "power"
+tooltip = "Питание"
+[widget.power.actions]
+left = "exec @HOME@/.config/hypr/scripts/power_menu.py"
+right = "exec @HOME@/.config/hypr/scripts/power_menu.py"
+middle = "exec @HOME@/.config/hypr/scripts/lock.sh"

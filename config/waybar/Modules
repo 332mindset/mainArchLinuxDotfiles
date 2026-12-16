@@ -1,27 +1,23 @@
 {
   "clock": {
     "interval": 1,
-    "format": "{:%H:%M}",
+    "format": "{:L%a %d %b %H:%M}",
     "format-alt": " {:%H:%M   %d.%m.%Y}",
-    "tooltip-format": "<tt><small>{calendar}</small></tt>"
+    "tooltip-format": "<tt><small>{calendar}</small></tt>",
+    "locale": "ru_RU.UTF-8"
   },
   "pulseaudio": {
-    "format": "{icon} {volume}%",
-    "format-muted": "󰖁",
-    "format-icons": {
-      "headphone": "",
-      "headset": "",
-      "default": [
-        "",
-        "",
-        ""
-      ]
-    },
+    "format": "{volume}%",
+    "format-muted": "{volume}%",
     "on-click": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
     "on-click-right": "pavucontrol -t 3",
     "on-scroll-up": "wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+",
     "on-scroll-down": "wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-",
-    "tooltip-format": "{desc} | {volume}%"
+    "tooltip-format": "{desc} | {volume}%",
+    "states": {
+      "medium": 34,
+      "loud": 67
+    }
   },
   "pulseaudio#mic": {
     "format": "{format_source}",
@@ -34,66 +30,62 @@
     "tooltip-format": "{source_desc} | {source_volume}%"
   },
   "tray": {
-    "icon-size": 18,
-    "spacing": 4
+    "icon-size": 15,
+    "spacing": 7
   },
   "cpu": {
-    "format": "{usage}% 󰍛",
+    "format": "{usage}%",
     "interval": 2,
-    "tooltip": true
+    "tooltip": true,
+    "states": {
+      "level0": 0,
+      "level1": 13,
+      "level2": 25,
+      "level3": 38,
+      "level4": 50,
+      "level5": 63,
+      "level6": 75,
+      "level7": 88
+    }
   },
   "memory": {
-    "format": "{used:0.1f}G 󰾆",
-    "interval": 10,
-    "tooltip-format": "{used:0.1f} / {total:0.1f} GB"
+    "format": "{used:0.1f} GiB",
+    "interval": 3,
+    "tooltip-format": "{used:0.1f} / {total:0.1f} GiB",
+    "states": {
+      "level0": 0,
+      "level1": 13,
+      "level2": 25,
+      "level3": 38,
+      "level4": 50,
+      "level5": 63,
+      "level6": 75,
+      "level7": 88
+    }
   },
   "disk": {
     "format": "{percentage_used}% 󰋊",
-    "path": "/",
+    "paths": [
+      "/"
+    ],
     "interval": 30,
     "tooltip-format": "{used} / {total}"
-  },
-  "hyprland/workspaces#letters": {
-    "disable-scroll": true,
-    "show-special": false,
-    "all-outputs": false,
-    "format": "{icon}",
-    "on-click": "activate",
-    "format-icons": {
-      "1": "A",
-      "2": "B",
-      "3": "C",
-      "4": "D",
-      "5": "E",
-      "6": "F",
-      "7": "G",
-      "8": "H",
-      "9": "I",
-      "default": "·"
-    },
-    "persistent-workspaces": {
-      "*": 6
-    }
   },
   "custom/menu": {
     "format": "",
     "tooltip": false,
-    "on-click": "rofi -show drun"
+    "on-click": "~/.config/rofi/scripts/apps"
   },
   "hyprland/window": {
-    "format": "{class}",
-    "max-length": 20,
+    "format": "{title}",
+    "max-length": 8,
     "separate-outputs": true,
-    "fallback": "~empty",
+    "fallback": "",
     "tooltip-format": "{title}",
-    "rewrite": {
-      "^$": "~empty",
-      "^brave-browser$": "brave",
-      "^brave-[a-z]{32}-.*$": "brave app",
-      "^code(-oss)?$": "vscode",
-      "^org\\.kde\\.(.*)$": "$1",
-      "^org\\.telegram\\.desktop$": "telegram"
-    }
+    "rewrite": {},
+    "icon": true,
+    "icon-size": 14,
+    "on-click-right": "~/.config/rofi/scripts/apps"
   },
   "custom/arrow-right": {
     "format": "󰁙",
@@ -132,9 +124,15 @@
     "on-click-right": "pkill -RTMIN+9 waybar"
   },
   "custom/media": {
-    "format": "󰎆",
-    "tooltip-format": "Media player",
-    "on-click": "qs ipc call media toggle"
+    "format": "{}",
+    "on-click": "qs ipc call media toggle",
+    "exec": "~/.config/waybar/scripts/track.py",
+    "interval": 2,
+    "return-type": "json",
+    "on-click-right": "playerctl play-pause",
+    "on-scroll-up": "playerctl next",
+    "on-scroll-down": "playerctl previous",
+    "max-length": 12
   },
   "hyprland/language": {
     "format": "{}",
@@ -158,8 +156,8 @@
     "exec-if": "command -v swaync-client",
     "exec": "swaync-client -swb",
     "format-icons": {
-      "notification": "󱅫",
-      "none": "󰂚",
+      "notification": "󰅸",
+      "none": "󰂜",
       "dnd-notification": "󰂛",
       "dnd-none": "󰂛",
       "inhibited-notification": "󰂚",
@@ -205,9 +203,84 @@
     "on-click-right": "pkill -RTMIN+8 waybar"
   },
   "custom/power": {
-    "format": "⏻",
+    "format": "󰐥",
     "tooltip-format": "Power menu",
     "on-click": "~/.config/hypr/scripts/power_menu.py",
-    "on-click-right": "~/.config/hypr/scripts/power_menu.py"
+    "on-click-right": "~/.config/hypr/scripts/power_menu.py",
+    "on-click-middle": "~/.config/hypr/scripts/lock.sh"
+  },
+  "hyprland/workspaces": {
+    "disable-scroll": true,
+    "show-special": false,
+    "all-outputs": false,
+    "format": "{name}",
+    "on-click": "activate",
+    "persistent-workspaces": {
+      "*": 5
+    },
+    "sort-by-number": true
+  },
+  "group/apps": {
+    "orientation": "inherit",
+    "modules": [
+      "wlr/taskbar",
+      "tray"
+    ]
+  },
+  "wlr/taskbar": {
+    "icon-size": 15,
+    "icon-theme": [
+      "Papirus-Dark",
+      "Papirus",
+      "hicolor"
+    ],
+    "format": "{icon}",
+    "on-click": "activate",
+    "tooltip-format": "{title}",
+    "ignore-list": [
+      "org.telegram.desktop",
+      "TelegramDesktop",
+      "telegram-desktop",
+      "org.telegram.desktop.desktop"
+    ]
+  },
+  "custom/clipboard": {
+    "format": "",
+    "on-click": "~/.config/hypr/scripts/clipboard.sh",
+    "tooltip-format": "История буфера обмена"
+  },
+  "group/track": {
+    "orientation": "inherit",
+    "modules": [
+      "image#cover",
+      "custom/media"
+    ]
+  },
+  "image#cover": {
+    "exec": "~/.config/waybar/scripts/track.py cover",
+    "interval": 3,
+    "size": 16,
+    "on-click": "qs ipc call media toggle",
+    "tooltip": false
+  },
+  "battery": {
+    "interval": 30,
+    "format": "{icon} {capacity}%",
+    "format-charging": "󰂄 {capacity}%",
+    "format-icons": [
+      "󰂎",
+      "󰁻",
+      "󰁾",
+      "󰂁",
+      "󰁹"
+    ],
+    "tooltip-format": "{timeTo}"
+  },
+  "group/controls": {
+    "orientation": "inherit",
+    "modules": [
+      "pulseaudio#mic",
+      "custom/power"
+    ]
   }
 }

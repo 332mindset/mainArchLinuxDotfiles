@@ -19,7 +19,7 @@ window {
 mainbox { spacing: 0; padding: 10px; background-color: transparent; children: [ listview, message ]; }
 mode-switcher { enabled: false; }
 message { enabled: true; padding: 0 0 6px 0; border: 0; background-color: transparent; }
-textbox { horizontal-align: 0.5; background-color: transparent; text-color: #ffffff59; font: "Iosevka Nerd Font 11"; }
+textbox { horizontal-align: 0.5; background-color: transparent; text-color: #ffffff59; font: "Iosevka Nerd Font Mono 11"; }
 inputbar {
     padding: 5px;
     margin: 0;
@@ -69,5 +69,5 @@ element-text {
     horizontal-align: 0.5;
     background-color: transparent;
     text-color: inherit;
-    font: "Iosevka Nerd Font 13";
+    font: "Iosevka Nerd Font Mono 13";
 }

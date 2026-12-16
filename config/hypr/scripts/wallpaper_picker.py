@@ -112,15 +112,6 @@ def apply_wallpaper(path, restore=False):
     temporary = CURRENT.with_suffix(".tmp")
     temporary.write_text(json.dumps({"path": str(path)}, ensure_ascii=False) + "\n")
     temporary.replace(CURRENT)
-    # Keep installed theme lockscreens on the last successfully applied image.
-    for theme_name in ("roseglass", "ember"):
-        theme_dir = HOME_DIR / ".config" / theme_name
-        if theme_dir.is_dir():
-            link = theme_dir / "wallpaper.tmp"
-            if link.is_symlink() or link.exists():
-                link.unlink()
-            link.symlink_to(path)
-            link.replace(theme_dir / "wallpaper")
     if not restore:
         notify("Wallpaper changed", path.name)
 
@@ -188,7 +179,7 @@ def main():
             if args.set is not None:
                 apply_wallpaper(args.set)
             elif args.restore:
-                previous = saved_wallpaper()
+                previous = saved_wallpaper() or WALLPAPERS / "nun.jpeg"
                 if previous and previous.is_file():
                     apply_wallpaper(previous, restore=True)
             else:

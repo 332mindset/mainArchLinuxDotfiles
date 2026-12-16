@@ -1,7 +1,0 @@
-#!/bin/sh
-# Open the configured terminal.
-if command -v kitty >/dev/null 2>&1; then
-    exec kitty "$@"
-fi
-printf 'kitty is not installed. Run: sudo pacman -Syu --needed kitty\n' >&2
-exit 127

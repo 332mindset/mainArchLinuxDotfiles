@@ -1,150 +1,128 @@
-/* Minimal translucent bar after Hyprlust's "[Dark] Purpl" (https://github.com/NischalDawadi/Hyprlust).
-   Monochrome greys from matugen.css (static palette); the wallpaper shows through the blur. */
+/* Reference: 1920x1080, 1720x35 panel, 2px above. */
 @import "matugen.css";
-
-@define-color main @text;
+@define-color main #77add5;
+@define-color tile rgba(49, 57, 64, .75);
+@define-color hover rgba(83, 94, 110, .53);
+@define-color bg rgba(25, 30, 36, .92);
 
 * {
-  all: unset; /* isolate Waybar from the GTK theme */
-  font: bold 16px "Iosevka Nerd Font Propo";
-  font-feature-settings: '"zero", "ss01", "ss02", "ss03", "ss04", "ss05", "cv31"';
+  all: unset;
+  font-family: "Open Sans", "Iosevka Nerd Font Propo";
+  font-weight: 700;
+  font-size: 13px;
 }
-
 window#waybar {
-  background: rgba(0, 0, 0, 0.6);
-  border-radius: 5px;
+  background-color: @bg;
   color: @main;
+  border-radius: 12px;
 }
-
 tooltip {
-  background: rgba(0, 0, 0, 0.8);
-  border: 1px solid alpha(@main, 0.5);
-  border-radius: 8px;
+  background: rgba(32, 36, 44, .97);
+  color: @text;
+  border-radius: 12px;
 }
+tooltip label { padding: 6px 10px; }
+.modules-left { margin-left: 14px; }
+.modules-right { margin-right: 14px; }
 
-tooltip label {
-  color: @main;
-  padding: 2px 4px;
-}
-
-/* ---- Pills: barely-there tiles, one colour for everything ---------------- */
-
-#custom-menu,
-#window,
-#cpu,
-#memory,
-#disk,
-#workspaces,
-#demo,
-#hub,
-#clock,
-#custom-power {
-  margin: 5px 3px;
-  padding: 0 8px;
-  border-radius: 5px;
-  background: alpha(@overlay0, 0.3);
-  color: @main;
-  transition: background 0.25s ease, color 0.25s ease;
-}
-
-#custom-menu:hover,
-#cpu:hover,
-#memory:hover,
-#disk:hover,
-#clock:hover,
-#custom-power:hover {
-  background: alpha(@overlay0, 0.6);
-}
-
-/* ---- Left ---------------------------------------------------------------- */
-
-#custom-menu { margin-left: 6px; }
-
-#window { color: @subtext1; }
-window#waybar.empty #window { background: transparent; color: alpha(@main, 0.4); }
-
-#custom-arrow-right,
-#custom-arrow-left {
-  margin: 0 4px;
-  color: alpha(@main, 0.5);
-  transition: color 0.25s ease;
-}
-#custom-arrow-right:hover,
-#custom-arrow-left:hover { color: @main; }
-
-/* ---- Workspaces: dim labels, the active one simply lights up ------------- */
-
-#workspaces {
-  padding: 0 3px;
-  background: alpha(@main, 0.06);
-}
-
-#workspaces button {
-  /* Same size in every state: only colors change, so the bar never relayouts. */
-  min-width: 20px;
-  padding: 0 4px;
-  color: alpha(@main, 0.35);
-  transition: color 0.3s ease;
-}
-
-#workspaces button.empty { color: alpha(@main, 0.2); }
-#workspaces button:hover { color: @subtext1; }
-#workspaces button.active { color: @main; }
-#workspaces button.urgent { color: @red; }
-
-/* ---- Right --------------------------------------------------------------- */
-
-#demo,
-#hub { padding: 0 4px; }
-
-#tray { padding: 0 6px; }
-/* Muted tray so coloured app icons don't break the monochrome; full colour on hover. */
-#tray > * { opacity: 0.55; -gtk-icon-effect: dim; transition: opacity 0.25s ease; }
-#tray > *:hover { opacity: 1; -gtk-icon-effect: none; }
-#tray > .needs-attention { opacity: 1; -gtk-icon-effect: highlight; }
-
-#custom-github,
-#custom-media,
-#pulseaudio,
-#language,
-#idle_inhibitor,
-#custom-updates,
-#custom-notifications,
-#custom-binds {
-  margin: 3px 1px;
+#workspaces, #apps, #window, #clock, #custom-notifications, #custom-clipboard,
+#cpu, #battery, #memory, #pulseaudio:not(.mic), #controls {
+  margin: 4px 0;
   padding: 0 6px;
-  border-radius: 5px;
-  color: @main;
-  transition: background 0.25s ease, color 0.25s ease;
+  background-color: @tile;
+  border-radius: 13px;
+  transition: background-color 140ms ease;
 }
-#custom-github:hover,
-#custom-media:hover,
-#pulseaudio:hover,
-#language:hover,
-#idle_inhibitor:hover,
-#custom-updates:hover,
-#custom-notifications:hover,
-#custom-binds:hover {
-  background: alpha(@overlay0, 0.5);
+#window:hover, #clock:hover, #custom-notifications:hover, #custom-clipboard:hover,
+#cpu:hover, #battery:hover, #memory:hover, #pulseaudio:not(.mic):hover,
+#controls:hover, #taskbar button:hover, #tray > *:hover {
+  background-color: @hover;
 }
+#workspaces { padding: 0 4px; }
+#workspaces button {
+  min-width: 16px;
+  margin: 5px 2px 6px;
+  padding: 0;
+  border-radius: 10px;
+  background: #6068d7;
+  color: #192336;
+  transition: background-color 150ms ease;
+}
+#workspaces button label { font-size: 11px; font-weight: 700; }
+#workspaces button.empty { background: #474f8a; }
+#workspaces button:hover { background: #777fb5; }
+#workspaces button.active { background: #69aee5; color: #142535; min-width: 35px; }
+/* Keep 6 and later accessible when in use, without changing Hyprland persistence. */
+#workspaces button.empty:nth-child(n+6):not(.active) {
+  min-width: 0;
+  margin: 0;
+  opacity: 0;
+}
+#workspaces button.empty:nth-child(n+6):not(.active) label { font-size: 0; }
 
-#pulseaudio.muted,
-#pulseaudio.mic.source-muted { color: alpha(@main, 0.4); }
-#language { min-width: 22px; }
-#idle_inhibitor { color: alpha(@main, 0.5); }
-#idle_inhibitor.activated { color: @main; }
+#apps { padding: 0 4px; }
+#window { min-width: 80px; }
+#taskbar button { padding: 0 3px; border-radius: 13px; }
+#tray { padding: 0 4px; }
+#tray > * { border-radius: 10px; }
+#tray.empty, #taskbar.empty { padding: 0; }
+#window image { margin-right: 2px; }
+window#waybar.empty #window { padding: 0; background: transparent; opacity: 0; }
 
-#custom-updates.many { color: @red; }
-
-/* Dim until something is pushed today; a week-long streak glows. */
-#custom-github.idle { color: alpha(@main, 0.5); }
-#custom-github.hot { color: @mauve; }
-
-#custom-notifications.notification,
-#custom-notifications.dnd-notification { color: @mauve; }
-
-#custom-power { margin-right: 6px; }
-
+#custom-notifications, #custom-clipboard, #custom-power, #pulseaudio.mic {
+  font-family: "Iosevka Nerd Font Propo";
+  font-weight: normal;
+  font-size: 16px;
+  min-width: 16px;
+}
+#custom-notifications, #custom-clipboard { padding: 0 6px; }
+#custom-notifications.notification, #battery.charging { color: #73adab; }
+#clock { padding: 0 7px; min-width: 100px; }
+#track { margin: 4px 0; border-radius: 13px; background-color: @tile; }
+#image.cover { margin: 0 0 0 6px; }
+#image.cover.empty { margin: 0; }
+#custom-media { padding: 0 6px; }
+#custom-media.paused { color: #77add5; }
+#custom-media.stopped { padding: 0; }
+#controls { padding: 0 3px; }
+/* 27px capsules, centered 16px line icons and a 12px usage meter. */
+#cpu, #memory {
+  background-repeat: no-repeat;
+  background-position: 25px 18px, 6px center;
+  background-size: 4px 1px, 24px 16px;
+  padding: 0 6px 0 33px;
+}
+#cpu { min-width: 21px; background-image: url("panel-icons/fill.svg"), url("panel-icons/cpu.svg"); }
+#memory { min-width: 43px; background-image: url("panel-icons/fill.svg"), url("panel-icons/memory.svg"); }
+#cpu.level0, #memory.level0 { background-position: 25px 18px, 6px center; background-size: 4px 1px, 24px 16px; }
+#cpu.level1, #memory.level1 { background-position: 25px 17px, 6px center; background-size: 4px 2px, 24px 16px; }
+#cpu.level2, #memory.level2 { background-position: 25px 15px, 6px center; background-size: 4px 4px, 24px 16px; }
+#cpu.level3, #memory.level3 { background-position: 25px 14px, 6px center; background-size: 4px 5px, 24px 16px; }
+#cpu.level4, #memory.level4 { background-position: 25px 12px, 6px center; background-size: 4px 7px, 24px 16px; }
+#cpu.level5, #memory.level5 { background-position: 25px 10px, 6px center; background-size: 4px 9px, 24px 16px; }
+#cpu.level6, #memory.level6 { background-position: 25px 9px, 6px center; background-size: 4px 10px, 24px 16px; }
+#cpu.level7, #memory.level7 { background-position: 25px 7px, 6px center; background-size: 4px 12px, 24px 16px; }
+#pulseaudio:not(.mic) {
+  padding: 0 6px 0 26px;
+  min-width: 34px;
+  background: @tile url("panel-icons/low.svg") no-repeat 6px center;
+}
+#pulseaudio:not(.mic):hover { background-color: @hover; }
+#pulseaudio.medium:not(.mic) { background-image: url("panel-icons/medium.svg"); }
+#pulseaudio.loud:not(.mic) { background-image: url("panel-icons/loud.svg"); }
+#pulseaudio.muted:not(.mic) { background-image: url("panel-icons/silent.svg"); }
+#custom-media.playing, #custom-media.paused { min-width: 83px; }
+#custom-power, #pulseaudio.mic {
+  padding: 0 3px;
+  color: transparent;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+#pulseaudio.mic { background-image: url("panel-icons/mic.svg"); }
+#pulseaudio.mic.source-muted { background-image: url("panel-icons/mic-off.svg"); }
+#custom-power { background-image: url("panel-icons/power.svg"); }
+#custom-power:hover, #pulseaudio.mic:hover { background-color: alpha(@main, .12); border-radius: 12px; }
+#custom-media:hover { color: #a5b6d2; }
 /* ---- Tray menus (they inherit the reset above) --------------------------- */
 
 menu {
@@ -160,8 +138,8 @@ menu menuitem {
   border-radius: 5px;
 }
 menu menuitem label {
-  font-family: "Adwaita Sans", sans-serif;
-  font-size: 15px;
+  font-family: "Open Sans", "Iosevka Nerd Font Propo";
+  font-size: 14px;
   font-weight: normal;
   color: inherit;
 }

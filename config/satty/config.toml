@@ -16,7 +16,7 @@ actions-on-enter = ["save-to-clipboard"]
 actions-on-escape = ["exit"]
 
 [font]
-family = "JetBrainsMono Nerd Font"
+family = "Iosevka Nerd Font Mono"
 style = "Bold"
 
 [color-palette]

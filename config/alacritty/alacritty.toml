@@ -1,0 +1,43 @@
+[font]
+normal.family = "Iosevka Nerd Font Mono"
+size = 15.0
+
+[window]
+opacity = 0.85
+padding = { x = 14, y = 14 }
+
+[cursor]
+style = { shape = "Beam", blinking = "On" }
+blink_interval = 500
+
+[colors.primary]
+background = "#131313"
+foreground = "#e2e2e2"
+
+[colors.selection]
+text = "#000000"
+background = "#d4d4d4"
+
+[colors.cursor]
+text = "#1b1b1b"
+cursor = "#ffffff"
+
+[colors.normal]
+black = "#45475a"
+red = "#f38ba8"
+green = "#a6e3a1"
+yellow = "#f9e2af"
+blue = "#89b4fa"
+magenta = "#cba6f7"
+cyan = "#94e2d5"
+white = "#c6c6c6"
+
+[colors.bright]
+black = "#6c7086"
+red = "#f37799"
+green = "#89d88b"
+yellow = "#ebd391"
+blue = "#74a8fc"
+magenta = "#b991f5"
+cyan = "#6bd7ca"
+white = "#e2e2e2"

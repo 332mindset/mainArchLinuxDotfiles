@@ -103,7 +103,7 @@ def main():
             elif action == "suspend":
                 suspend()
             elif action == "logout":
-                run_command(["hyprctl", "dispatch", "exit"])
+                run_command(["hyprctl", "dispatch", "hl.dsp.exit()"])
             else:
                 run_command(["systemctl", action])
         except (OSError, RuntimeError, subprocess.TimeoutExpired) as error:

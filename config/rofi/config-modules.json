@@ -12,34 +12,16 @@
     "file": "config.jsonc"
   },
   {
-    "id": "rofi",
-    "label": "Rofi",
-    "folder": "rofi",
-    "file": "config.rasi"
-  },
-  {
     "id": "kitty",
-    "label": "Kitty — terminal",
+    "label": "Kitty",
     "folder": "kitty",
     "file": "kitty.conf"
   },
   {
     "id": "swaync",
-    "label": "SwayNC — notifications",
+    "label": "SwayNC \u2014 notifications",
     "folder": "swaync",
     "file": "config.json"
-  },
-  {
-    "id": "zsh",
-    "label": "Zsh — prompt theme",
-    "folder": "zsh",
-    "file": "catppuccin.zsh-theme"
-  },
-  {
-    "id": "cava",
-    "label": "Cava — visualizer",
-    "folder": "cava",
-    "file": "config"
   },
   {
     "id": "gtk3",
@@ -52,17 +34,5 @@
     "label": "GTK 4",
     "folder": "gtk-4.0",
     "file": "settings.ini"
-  },
-  {
-    "id": "dolphin",
-    "label": "Dolphin — appearance",
-    "folder": "dolphin",
-    "file": "rice.qss"
-  },
-  {
-    "id": "fastfetch",
-    "label": "Fastfetch — welcome screen",
-    "folder": "fastfetch",
-    "file": "config.jsonc"
   }
 ]

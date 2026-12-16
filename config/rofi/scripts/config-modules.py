@@ -1,11 +1,10 @@
 #!/usr/bin/env python3
-"""Rofi script mode: open a configuration folder and its main file in VS Code."""
+"""Rofi script mode: open configuration files in Nano via Kitty."""
 
 import html
 import json
 import os
 from pathlib import Path
-import shutil
 import subprocess
 import sys
 
@@ -36,24 +35,11 @@ def emit(entries, message=None):
         print(f"{label}\0icon\x1ffolder\x1finfo\x1f{entry['id']}\x1fmeta\x1f{meta}")
 
 
-def editor():
-    for candidate in [HOME_DIR / ".local/bin/code", HOME_DIR / ".local/opt/vscode/bin/code"]:
-        if candidate.is_file() and os.access(candidate, os.X_OK):
-            return str(candidate)
-    executable = shutil.which("code")
-    if executable:
-        return executable
-    raise RuntimeError("Visual Studio Code was not found")
-
-
 def open_module(entry):
     folder = entry["path"]
     if not folder.is_dir():
         raise RuntimeError("The configuration folder no longer exists")
-    command = [editor(), "--reuse-window", str(folder)]
-    main_file = folder / entry.get("file", "")
-    if main_file.is_file():
-        command += ["--goto", str(main_file)]
+    command = ["kitty", "-e", "nano", str(folder / entry["file"])]
     state = Path(os.environ.get("XDG_STATE_HOME") or HOME_DIR / ".local/state") / "rofi"
     state.mkdir(parents=True, exist_ok=True)
     with (state / "configs.log").open("a") as log:

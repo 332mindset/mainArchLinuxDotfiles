@@ -15,8 +15,8 @@ Singleton {
     property color accent: "#ffffff"
     readonly property color background: Qt.rgba(0, 0, 0, 0.85)
 
-    readonly property string font: "Adwaita Sans"
-    readonly property string iconFont: "Iosevka Nerd Font"
+    readonly property string font: "Iosevka Nerd Font Mono"
+    readonly property string iconFont: "Iosevka Nerd Font Mono"
 
     function alpha(c, a) {
         return Qt.rgba(c.r, c.g, c.b, a);

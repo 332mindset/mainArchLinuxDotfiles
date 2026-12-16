@@ -1,0 +1,8 @@
+#!/bin/sh
+# Apply desktop entry overrides only to the compact launcher.
+data="$HOME/.config/rofi/menu-data"
+case ":${XDG_DATA_DIRS:-}:" in
+    *":$data:"*) ;;
+    *) export XDG_DATA_DIRS="$data:${XDG_DATA_DIRS:-/usr/local/share:/usr/share}" ;;
+esac
+exec /usr/bin/rofi -theme "$HOME/.config/rofi/themes/app-cards.rasi" -show drun -no-drun-use-desktop-cache

@@ -13,7 +13,7 @@ configuration {
 }
 
 * {
-    font:                        "Iosevka Nerd Font 11";
+    font:                        "Iosevka Nerd Font Mono 11";
     background-color:            transparent;
     text-color:                  var(foreground);
 }

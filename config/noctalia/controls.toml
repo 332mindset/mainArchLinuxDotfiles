@@ -1,0 +1,5 @@
+[control_center]
+hidden_tabs = ["bluetooth", "power"]
+[location]
+address = "Ostrogozhsk, Voronezh Oblast, Russia"
+auto_locate = false

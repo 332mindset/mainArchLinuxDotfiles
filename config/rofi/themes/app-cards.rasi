@@ -1,0 +1,12 @@
+configuration { show-icons: true; display-drun: ""; }
+* { font: "Iosevka Nerd Font Mono 13"; background-color: transparent; text-color: #cfdae3; }
+window { location: center; anchor: center; width: 690px; background-color: #192129f2; border: 1px; border-color: #435868; border-radius: 19px; }
+mainbox { children: [ inputbar, listview ]; padding: 21px; spacing: 16px; }
+inputbar { children: [ prompt, entry ]; padding: 12px 15px; spacing: 14px; background-color: #303e49; border-radius: 11px; }
+prompt { text-color: #88bce0; }
+entry { placeholder: "Поиск приложений"; placeholder-color: #a3b6c4; }
+listview { columns: 3; lines: 3; layout: vertical; fixed-columns: true; fixed-height: true; spacing: 9px; cycle: true; scrollbar: false; }
+element { orientation: vertical; children: [ element-icon, element-text ]; padding: 12px 7px; spacing: 7px; border: 1px; border-color: transparent; border-radius: 11px; background-color: #26313b; cursor: pointer; }
+element selected { background-color: #34495c; border-color: #79aecd; text-color: #daf0ff; }
+element-icon { size: 32px; horizontal-align: 0.5; }
+element-text { horizontal-align: 0.5; vertical-align: 0.5; text-color: inherit; }

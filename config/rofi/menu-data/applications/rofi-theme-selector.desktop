@@ -1,0 +1,5 @@
+[Desktop Entry]
+Type=Application
+Name=rofi-theme-selector
+Exec=/usr/bin/true
+Hidden=true
