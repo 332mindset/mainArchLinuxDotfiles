@@ -6,7 +6,8 @@ This setup uses Hyprland 0.57.2 with a Lua configuration and Noctalia 5.8 as the
 
 - **Terminal** — Kitty runs Zsh and displays the Arch logo with Fastfetch. Alacritty with Bash is the fallback.
 - **Media** — QuickShell provides playback controls and a live Cava visualizer.
-- **Desktop tools** — SwayNC handles notifications, Hyprlock locks the screen, and Satty lets you annotate screenshots.
+- **Lock screen** — Press **Super + L** to open Hyprlock. A Conor McGregor portrait sits beside the clock, date, password field, and keyboard layout indicator over a blurred desktop. The artist and track title appear below while music plays.
+- **Desktop tools** — SwayNC handles notifications and Satty lets you annotate screenshots.
 
 ## Install on Arch Linux
 

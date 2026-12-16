@@ -12,7 +12,7 @@ while read -r player status; do
     line=${line//$'\r'/ }
     line=${line//$'\t'/ }
     if (( ${#line} > 54 )); then line="${line:0:53}…"; fi
-    printf '%s\n' "$line" | sed 's/\&/\&amp;/g;s/</\&lt;/g;s/>/\&gt;/g'
+    printf '♫   %s\n' "$line" | sed 's/\&/\&amp;/g;s/</\&lt;/g;s/>/\&gt;/g'
     exit 0
 done < <(playerctl -a status --format '{{playerInstance}} {{status}}' 2>/dev/null)
 printf '\u200b\n'
